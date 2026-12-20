@@ -1,241 +1,569 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rifa Festa Julina</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
-        
-        body {
-            font-family: 'Nunito', sans-serif;
-            background-color: #fef08a; /* Yellow background */
-            background-image: radial-gradient(#fde047 2px, transparent 2px);
-            background-size: 20px 20px;
-        }
-        
-        .title-font {
-            font-family: 'Fredoka One', cursive;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifa Festa Julina</title>
+<style>
+  :root {
+    --bg: #fef08a; --dots: #fde047; --ink: #1f2937; --muted: #4b5563;
+    --red: #dc2626; --orange: #ea580c; --green: #15803d; --green-bg: #dcfce7;
+    --blue: #1d4ed8; --blue-bg: #eff6ff; --card: #ffffff; --free: #fef9c3; --free-line: #facc15;
+    --font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-title: "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; padding-bottom: 40px; min-height: 100vh;
+    font-family: var(--font); color: var(--ink); background-color: var(--bg);
+    background-image: radial-gradient(var(--dots) 2px, transparent 2px); background-size: 20px 20px;
+  }
+  .flags {
+    height: 40px; margin-bottom: 20px;
+    background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L50 40 L100 0Z" fill="%23ef4444"/><path d="M100 0 L150 40 L200 0Z" fill="%233b82f6"/><path d="M200 0 L250 40 L300 0Z" fill="%2322c55e"/><path d="M300 0 L350 40 L400 0Z" fill="%23eab308"/></svg>') repeat-x;
+    background-size: 400px 40px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .card { background: var(--card); border-radius: 18px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+  h1, h2, h3 { font-family: var(--font-title); margin: 0; text-transform: uppercase; letter-spacing: .02em; }
 
-        /* Festive flags pattern */
-        .bandeirinhas {
-            width: 100%;
-            height: 40px;
-            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L50 40 L100 0 Z" fill="%23ef4444"/><path d="M100 0 L150 40 L200 0 Z" fill="%233b82f6"/><path d="M200 0 L250 40 L300 0 Z" fill="%2322c55e"/><path d="M300 0 L350 40 L400 0 Z" fill="%23eab308"/></svg>') repeat-x;
-            background-size: 100px 40px;
-            margin-bottom: 20px;
-        }
-    </style>
+  header.card { text-align: center; border: 4px dashed var(--red); transform: rotate(-.6deg); margin-bottom: 24px; }
+  header h1 { color: var(--red); font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.15; }
+  header p { margin: 8px 0 0; font-size: 1.15rem; font-weight: 700; color: var(--muted); }
+
+  .layout { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 340px 1fr; align-items: start; } }
+  .side { display: grid; gap: 24px; }
+
+  .prize { border: 4px solid #facc15; }
+  .prize h2 { color: var(--orange); text-align: center; font-size: 1.4rem; margin-bottom: 14px; }
+  .photo { position: relative; height: 240px; border-radius: 12px; overflow: hidden; background: #f3f4f6; border: 2px solid #e5e7eb; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .fallback { position: absolute; inset: 0; display: grid; place-items: center; background: #f3f4f6; }
+  .photo .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; text-align: center; font-weight: 700; color: #fff; background: rgba(0,0,0,.62); }
+  .price { margin-top: 14px; text-align: center; background: var(--green-bg); border: 2px solid #22c55e; border-radius: 12px; padding: 10px; }
+  .price b { display: block; font-size: 2rem; font-weight: 900; color: #166534; }
+  .price span { font-size: .8rem; font-weight: 700; color: var(--green); text-transform: uppercase; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; text-align: center; }
+  .stats div { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 4px; }
+  .stats b { display: block; font-size: 1.25rem; font-weight: 900; }
+  .stats span { font-size: .72rem; color: var(--muted); font-weight: 700; }
+
+  .pay { border: 4px solid #60a5fa; }
+  .pay h2 { color: var(--blue); font-size: 1.15rem; text-align: center; margin-bottom: 12px; }
+  .pay dl { margin: 0; padding: 14px; background: var(--blue-bg); border-radius: 12px; display: grid; gap: 10px; }
+  .pay dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .pay dd { margin: 2px 0 0; font-weight: 700; }
+  .pay dd.key { font-size: 1.25rem; font-weight: 900; }
+
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, dialog input:focus-visible { outline: 3px solid #1e3a8a; outline-offset: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 800; color: #fff; background: var(--blue); box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.block { width: 100%; margin-top: 12px; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 2px solid #d1d5db; box-shadow: none; }
+  .btn.danger { background: #b91c1c; }
+  .btn.big { background: linear-gradient(90deg, #ef4444, #f97316); font-size: 1.15rem; padding: 16px 28px; border-radius: 999px; border: 4px solid #fff; box-shadow: 0 0 0 4px #fdba74, 0 6px 14px rgba(0,0,0,.2); }
+
+  .board { border: 4px solid #fb923c; }
+  .board-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .board-head h2 { color: var(--orange); font-size: 1.4rem; }
+  .pill { background: #e5e7eb; border: 1px solid #d1d5db; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+  .hint { margin: 0 0 12px; padding: 8px 10px; background: #fefce8; border-radius: 8px; font-size: .9rem; color: var(--muted); text-align: center; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 12px; font-size: .85rem; font-weight: 700; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.25); }
+
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
+  .cell { position: relative; padding: 11px 0; border-radius: 10px; border: 1px solid var(--free-line); background: var(--free); color: #713f12; font-weight: 800; transition: transform .1s; }
+  .cell:hover { transform: scale(1.06); }
+  .cell.sold { background: var(--green); border-color: #166534; color: #fff; text-decoration: line-through; text-decoration-thickness: 2px; }
+  .cell.sold::after { content: "✓"; position: absolute; top: 1px; right: 4px; font-size: .65rem; text-decoration: none; }
+  .cell.winner { background: #7c2d12; border-color: #431407; color: #fde68a; text-decoration: none; }
+  .cell.winner::after { content: "🏆"; font-size: .7rem; top: 0; right: 2px; }
+  body:not(.org) .cell { cursor: default; }
+
+  .tools { margin-top: 24px; padding-top: 20px; border-top: 2px solid #fed7aa; text-align: center; }
+  .tools h3 { color: var(--red); font-size: 1.15rem; margin-bottom: 6px; }
+  .tools p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+  .result { margin-top: 18px; padding: 18px; border: 4px solid #22c55e; border-radius: 16px; background: #fff; }
+  .result small { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .result .num { font-family: var(--font-title); font-size: 4.2rem; color: var(--green); line-height: 1.1; }
+  .result.spin .num { color: #9ca3af; }
+  .result p { margin: 0; font-weight: 800; font-size: 1.15rem; }
+  .history { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-weight: 800; }
+  .history li { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 999px; padding: 2px 10px; }
+
+  .org-link { margin-top: 22px; text-align: center; }
+  .org-link button { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: .85rem; }
+  .org-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 10px 14px; border-radius: 12px; background: #1f2937; color: #fff; font-weight: 700; }
+  .org-bar .btn { padding: 8px 12px; font-size: .85rem; }
+
+  dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 360px; width: calc(100% - 32px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  dialog::backdrop { background: rgba(0,0,0,.5); }
+  dialog p { margin: 0 0 12px; font-weight: 700; }
+  dialog input[type=password] { width: 100%; padding: 12px; font-size: 1.3rem; letter-spacing: .3em; text-align: center; border: 2px solid #d1d5db; border-radius: 10px; }
+  #cfgDlg { max-width: 460px; max-height: 92vh; overflow: auto; }
+  #cfgDlg h3 { color: var(--red); font-size: 1.1rem; margin-bottom: 4px; }
+  #cfgDlg .sub { font-weight: 400; color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+  .field { display: block; margin-bottom: 12px; font-weight: 700; font-size: .88rem; }
+  .field input { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; font-weight: 400; border: 2px solid #d1d5db; border-radius: 10px; }
+  .field small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .pay dd.key { word-break: break-word; }
+  .pay .empty { margin: 0; padding: 14px; background: var(--blue-bg); border-radius: 12px; color: var(--muted); font-weight: 700; text-align: center; }
+  dialog .err { color: #b91c1c; font-size: .85rem; min-height: 1.2em; margin: 6px 0 0; font-weight: 700; }
+  dialog .row { margin-top: 16px; }
+
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #111827; color: #fff; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.35); z-index: 50; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
 </head>
-<body class="min-h-screen pb-10">
+<body>
+<div class="flags" aria-hidden="true"></div>
 
-    <div class="bandeirinhas"></div>
+<div class="wrap">
+  <header class="card">
+    <h1 id="mainTitle">🌽🔥 Rifa da Nossa Festa Julina! 🔥🌽</h1>
+    <p id="mainSub">Participe e ajude a nossa equipe!</p>
+  </header>
 
-    <div class="max-w-5xl mx-auto px-4">
-        
-        <!-- Header -->
-        <div class="text-center mb-8 bg-white p-6 rounded-3xl shadow-xl border-4 border-dashed border-red-500 transform rotate-1">
-            <h1 class="title-font text-4xl md:text-5xl text-red-600 mb-2 tracking-wide uppercase">
-                🌽🔥 Rifa da Nossa Festa Julina! 🔥🌽
-            </h1>
-            <p class="text-xl font-bold text-gray-700">Participe e ajude a nossa equipe!</p>
+  <div id="orgBar" class="org-bar" hidden>
+    <span>Modo organizador ativo</span>
+    <span class="row" style="margin:0">
+      <button class="btn ghost" id="btnCfg" type="button">Configurar rifa</button>
+      <button class="btn ghost" id="btnPhoto" type="button">Trocar foto</button>
+      <button class="btn ghost" id="btnPhotoOff" type="button">Remover foto</button>
+      <button class="btn ghost" id="btnExit" type="button">Sair</button>
+    </span>
+  </div>
+
+  <div class="layout">
+    <div class="side">
+      <section class="card prize" aria-labelledby="prizeTitle">
+        <h2 id="prizeTitle">Prêmio</h2>
+        <div class="photo">
+          <img id="prizeImg" alt="" hidden>
+          <div class="fallback" id="prizeFallback">
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="#6b7280" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="14" y="38" width="72" height="14" rx="3"/><path d="M20 52v32a4 4 0 0 0 4 4h52a4 4 0 0 0 4-4V52M50 38v50"/>
+              <path d="M50 38c-6-18-26-18-26-8 0 8 14 8 26 8zM50 38c6-18 26-18 26-8 0 8-14 8-26 8z"/>
+            </svg>
+          </div>
+          <div class="cap" id="prizeCap">Prêmio</div>
         </div>
-
-        <div class="flex flex-col lg:flex-row gap-6">
-            
-            <!-- Info Section -->
-            <div class="lg:w-1/3 space-y-6">
-                <!-- Prize Card -->
-                <div class="bg-white p-5 rounded-2xl shadow-lg border-4 border-yellow-400">
-                    <h2 class="title-font text-2xl text-center text-orange-600 mb-4 uppercase">Prêmio</h2>
-                    
-                    <!-- Imagem representativa da cadeira -->
-                    <div class="relative w-full h-64 bg-gray-100 rounded-xl overflow-hidden border-2 border-gray-200 mb-4">
-                        <img src="imagem III.jpeg" 
-                             alt="Cadeira Ergométrica no Escritório" 
-                             class="w-full h-full object-cover">
-                        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white text-center py-2 font-bold">
-                            Cadeira Ergométrica
-                        </div>
-                    </div>
-
-                    <div class="bg-green-100 border-2 border-green-500 rounded-xl p-3 text-center mb-4">
-                        <span class="block text-green-800 font-black text-3xl">R$ 10,00</span>
-                        <span class="text-green-700 font-bold uppercase text-sm">Cada Número</span>
-                    </div>
-                </div>
-
-                <!-- Payment Card -->
-                <div class="bg-white p-5 rounded-2xl shadow-lg border-4 border-blue-400">
-                    <h2 class="title-font text-xl text-center text-blue-600 mb-4 uppercase"><i class="fa-brands fa-pix mr-2"></i>Dados para Pagamento</h2>
-                    
-                    <div class="space-y-3 text-gray-700 font-semibold text-sm md:text-base bg-blue-50 p-4 rounded-xl">
-                        <p class="flex flex-col">
-                            <span class="text-gray-500 text-xs uppercase tracking-wider">Chave Pix (Celular)</span>
-                            <span class="text-lg font-black text-gray-900" id="pix-key">61 99243 0586</span>
-                        </p>
-                        <hr class="border-blue-200">
-                        <p class="flex flex-col">
-                            <span class="text-gray-500 text-xs uppercase tracking-wider">Instituição</span>
-                            <span>BRB</span>
-                        </p>
-                        <hr class="border-blue-200">
-                        <p class="flex flex-col">
-                            <span class="text-gray-500 text-xs uppercase tracking-wider">Nome</span>
-                            <span>CAROLINA L OLIVEIRA</span>
-                        </p>
-                    </div>
-
-                    <button onclick="copyPix()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md flex justify-center items-center gap-2">
-                        <i class="fa-regular fa-copy"></i> Copiar Chave PIX
-                    </button>
-                    <p id="copy-msg" class="text-green-600 font-bold text-center mt-2 hidden text-sm">Chave PIX copiada!</p>
-                </div>
-            </div>
-
-            <!-- Numbers Grid -->
-            <div class="lg:w-2/3 bg-white p-6 rounded-2xl shadow-lg border-4 border-orange-400">
-                <div class="flex justify-between items-center mb-4">
-                    <h2 class="title-font text-2xl text-orange-600 uppercase">Escolha seu Número</h2>
-                    <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-bold border border-gray-300">
-                        1 a 150
-                    </span>
-                </div>
-                
-                <p class="text-sm text-gray-500 mb-4 italic text-center bg-yellow-50 p-2 rounded">
-                    Dica: Clique nos números para marcá-los como "vendidos" (verde).
-                </p>
-
-                <!-- Grid container for 150 numbers -->
-                <div id="number-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-6">
-                    <!-- Numbers will be injected here by JavaScript -->
-                </div>
-
-                <!-- Raffle Action Section -->
-                <div class="mt-8 border-t-2 border-orange-200 pt-6 text-center">
-                    <h3 class="title-font text-xl text-red-600 mb-3">Chegou a hora do Sorteio!</h3>
-                    <p class="text-gray-600 text-sm mb-4">O sorteio será realizado apenas entre os números marcados como vendidos (verde).</p>
-                    
-                    <button id="btn-sortear" onclick="realizarSorteio()" class="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition-transform hover:scale-105 text-lg border-4 border-white ring-4 ring-orange-300">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Sortear Ganhador
-                    </button>
-
-                    <!-- Resultado do Sorteio -->
-                    <div id="resultado-sorteio" class="hidden mt-6 p-6 bg-white border-4 border-green-500 rounded-2xl shadow-2xl transform transition-all scale-95">
-                        <h4 class="text-gray-500 font-bold uppercase tracking-widest text-sm mb-2">O Número Ganhador é</h4>
-                        <div class="text-6xl title-font text-green-600 mb-2 animate-bounce" id="numero-ganhador">000</div>
-                        <p class="text-xl font-bold text-gray-800">Parabéns ao vencedor! 🎉</p>
-                    </div>
-                </div>
-            </div>
-
+        <div class="price"><b id="priceVal">R$ 10,00</b><span>cada número</span></div>
+        <div class="stats" aria-live="polite">
+          <div><b id="stSold">0</b><span>vendidos</span></div>
+          <div><b id="stFree">150</b><span>disponíveis</span></div>
+          <div><b id="stMoney">R$ 0</b><span>arrecadado</span></div>
         </div>
+      </section>
+
+      <section class="card pay" aria-labelledby="payTitle">
+        <h2 id="payTitle">Como pagar</h2>
+        <dl id="payList"></dl>
+        <p class="empty" id="payEmpty">O organizador ainda não informou os dados de pagamento.</p>
+        <button class="btn block" id="btnPix" type="button" style="width:100%" hidden>Copiar dados de pagamento</button>
+      </section>
     </div>
 
-    <script>
-        // Generate the 150 numbers
-        const grid = document.getElementById('number-grid');
-        
-        for (let i = 1; i <= 150; i++) {
-            const btn = document.createElement('button');
-            btn.innerText = i.toString().padStart(3, '0');
-            
-            // Default styling
-            btn.className = 'py-2 md:py-3 bg-yellow-100 hover:bg-yellow-300 text-yellow-900 border border-yellow-300 font-bold rounded-lg shadow-sm transition-all transform hover:scale-105 active:scale-95 text-sm md:text-base';
-            
-            // Toggle selection logic (Mark as sold/available)
-            btn.onclick = function() {
-                // Toggle classes for "Sold" state (Green)
-                this.classList.toggle('bg-yellow-100');
-                this.classList.toggle('hover:bg-yellow-300');
-                this.classList.toggle('text-yellow-900');
-                this.classList.toggle('border-yellow-300');
-                this.classList.toggle('available-number'); // Mark for JS logic
-                
-                this.classList.toggle('bg-green-500');
-                this.classList.toggle('hover:bg-green-600');
-                this.classList.toggle('text-white');
-                this.classList.toggle('border-green-600');
-                this.classList.toggle('sold-number'); // Mark for JS logic
-            };
-            
-            // Start all as available
-            btn.classList.add('available-number');
-            
-            grid.appendChild(btn);
-        } // Fechamento correto do loop de números
+    <section class="card board" aria-labelledby="boardTitle">
+      <div class="board-head">
+        <h2 id="boardTitle">Escolha seu número</h2>
+        <span class="pill">1 a 150</span>
+      </div>
+      <p class="hint" id="hint">Escolha um número livre, pague pelo Pix e avise o organizador para marcá-lo como vendido.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--free)"></i>Livre</span>
+        <span><i style="background:var(--green)"></i>Vendido</span>
+        <span><i style="background:#7c2d12"></i>Sorteado</span>
+      </div>
 
-        function copyPix() {
-            const pixKey = "61992430586"; // Formato limpo para cópia fácil
-            
-            // Create a temporary input to copy the text
-            const tempInput = document.createElement("input");
-            tempInput.value = pixKey;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
+      <div id="grid" role="group" aria-label="Números da rifa"></div>
 
-            // Show confirmation message
-            const msg = document.getElementById('copy-msg');
-            msg.classList.remove('hidden');
-            setTimeout(() => {
-                msg.classList.add('hidden');
-            }, 3000);
-        }
+      <div class="tools" id="drawBox" hidden>
+        <h3>Chegou a hora do sorteio!</h3>
+        <p>O sorteio considera só os números vendidos que ainda não foram sorteados.</p>
+        <button class="btn big" id="btnDraw" type="button">Sortear ganhador</button>
 
-        // Raffle Logic
-        function realizarSorteio() {
-            const soldNumbers = document.querySelectorAll('.sold-number');
-            const resultBox = document.getElementById('resultado-sorteio');
-            const winnerText = document.getElementById('numero-ganhador');
-            const btnSortear = document.getElementById('btn-sortear');
+        <div class="result" id="result" hidden aria-live="polite">
+          <small>O número ganhador é</small>
+          <div class="num" id="winNum">000</div>
+          <p id="winMsg">Parabéns ao vencedor! 🎉</p>
+        </div>
+        <ul class="history" id="history" aria-label="Números já sorteados"></ul>
 
-            if (soldNumbers.length === 0) {
-                alert("Por favor, marque pelo menos um número como vendido (verde) antes de sortear.");
-                return;
-            }
+        <div class="row">
+          <button class="btn ghost" id="btnList" type="button">Copiar lista de livres</button>
+          <button class="btn ghost" id="btnBackup" type="button">Salvar backup</button>
+          <button class="btn ghost" id="btnRestore" type="button">Restaurar backup</button>
+          <button class="btn danger" id="btnReset" type="button">Limpar tudo</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
-            // UI changes during drawing
-            btnSortear.disabled = true;
-            btnSortear.classList.add('opacity-50', 'cursor-not-allowed');
-            resultBox.classList.remove('hidden');
-            resultBox.classList.remove('scale-100');
-            resultBox.classList.add('scale-95');
-            
-            let counter = 0;
-            const duration = 2000; // 2 seconds animation
-            const intervalTime = 50;
-            const iterations = duration / intervalTime;
+  <div class="org-link" id="orgLink"><button type="button" id="btnOrg">Área do organizador</button></div>
+</div>
 
-            // Fake spinning animation
-            const spinInterval = setInterval(() => {
-                const randomFakeIndex = Math.floor(Math.random() * soldNumbers.length);
-                winnerText.innerText = soldNumbers[randomFakeIndex].innerText;
-                winnerText.classList.remove('animate-bounce');
-                counter++;
+<input type="file" id="fileImg" accept="image/*" hidden>
+<input type="file" id="fileBackup" accept="application/json,.json" hidden>
 
-                if (counter >= iterations) {
-                    clearInterval(spinInterval);
-                    
-                    // Final Result
-                    const finalWinnerIndex = Math.floor(Math.random() * soldNumbers.length);
-                    const winningNumber = soldNumbers[finalWinnerIndex].innerText;
-                    
-                    winnerText.innerText = winningNumber;
-                    winnerText.classList.add('animate-bounce');
-                    resultBox.classList.remove('scale-95');
-                    resultBox.classList.add('scale-100'); // Pop in effect
-                    
-                    btnSortear.disabled = false;
-                    btnSortear.classList.remove('opacity-50', 'cursor-not-allowed');
-                    btnSortear.innerHTML = '<i class="fa-solid fa-rotate-right mr-2"></i> Sortear Novamente';
-                }
-            }, intervalTime);
-        }
-    </script>
+<dialog id="pinDlg">
+  <form method="dialog" id="pinForm">
+    <p id="pinMsg">Digite o PIN do organizador</p>
+    <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" aria-label="PIN" maxlength="12">
+    <p class="err" id="pinErr" role="alert"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="pinCancel">Cancelar</button>
+      <button class="btn" type="submit">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cfgDlg">
+  <form id="cfgForm">
+    <h3>Prêmio e pagamento</h3>
+    <p class="sub">Só aparece o que você preencher. Deixe em branco o que não quiser divulgar.</p>
+    <label class="field">Título da página
+      <input id="cfTitle" maxlength="80" placeholder="Ex.: 🌽 Rifa da Festa Julina 🌽">
+    </label>
+    <label class="field">Frase abaixo do título
+      <input id="cfSub" maxlength="120" placeholder="Ex.: Participe e ajude a nossa equipe!">
+    </label>
+    <label class="field">Nome do prêmio
+      <input id="cfPrize" maxlength="60" placeholder="Ex.: Cadeira ergonômica, Vale R$ 500 no Pix…">
+    </label>
+    <label class="field">Valor de cada número (R$)
+      <input id="cfPrice" type="number" min="0.5" max="9999" step="0.5" inputmode="decimal">
+    </label>
+    <label class="field">Forma de pagamento
+      <input id="cfLabel" maxlength="40" placeholder="Ex.: Pix, dinheiro, cartão…">
+    </label>
+    <label class="field">Chave ou dados para pagar
+      <input id="cfKey" maxlength="120" placeholder="Ex.: chave Pix, link de pagamento, quem recebe em mãos…">
+      <small>Este é o texto copiado pelo botão "Copiar dados de pagamento".</small>
+    </label>
+    <label class="field">Instituição (opcional)
+      <input id="cfInst" maxlength="60">
+    </label>
+    <label class="field">Nome de quem recebe (opcional)
+      <input id="cfName" maxlength="80">
+    </label>
+    <label class="field">Observação (opcional)
+      <input id="cfNote" maxlength="120" placeholder="Ex.: envie o comprovante ao organizador">
+    </label>
+    <p class="err" id="cfgErr" role="alert"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="cfgCancel">Cancelar</button>
+      <button class="btn" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cfmDlg">
+  <p id="cfmMsg"></p>
+  <div class="row">
+    <button class="btn ghost" type="button" id="cfmNo">Cancelar</button>
+    <button class="btn danger" type="button" id="cfmYes">Confirmar</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  var TOTAL = 150;
+  var K_STATE = 'rifa-julina:estado', K_PHOTO = 'rifa-julina:foto', K_PIN = 'rifa-julina:pin', K_CFG = 'rifa-julina:config';
+  var $ = function (id) { return document.getElementById(id); };
+  var organizer = false;
+  var drawing = false;
+
+  /* ---------- armazenamento (sempre com try/catch) ---------- */
+  function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function write(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } }
+
+  var state = { sold: [], winners: [] };
+  (function load() {
+    try {
+      var s = JSON.parse(read(K_STATE));
+      if (s && Array.isArray(s.sold)) {
+        state.sold = clean(s.sold);
+        state.winners = clean(s.winners || []).filter(function (n) { return state.sold.indexOf(n) > -1; });
+      }
+    } catch (e) {}
+  })();
+  function clean(arr) {
+    var seen = {};
+    return arr.filter(function (n) {
+      if (!Number.isInteger(n) || n < 1 || n > TOTAL || seen[n]) return false;
+      seen[n] = true; return true;
+    });
+  }
+  function save() { if (!write(K_STATE, JSON.stringify(state))) toast('Não foi possível salvar neste navegador.'); }
+  var pad = function (n) { return String(n).padStart(3, '0'); };
+  var isSold = function (n) { return state.sold.indexOf(n) > -1; };
+  var isWinner = function (n) { return state.winners.indexOf(n) > -1; };
+
+  /* ---------- configuração (prêmio e pagamento) ---------- */
+  var DEFAULT_CFG = { title: '🌽🔥 Rifa da Nossa Festa Julina! 🔥🌽', subtitle: 'Participe e ajude a nossa equipe!', prize: 'Prêmio da rifa', price: 10, payLabel: '', payKey: '', payInst: '', payName: '', payNote: '' };
+  function cleanCfg(c) {
+    var o = {}, str = function (v, max) { return typeof v === 'string' ? v.trim().slice(0, max) : ''; };
+    c = c || {};
+    o.title = str(c.title, 80) || DEFAULT_CFG.title;
+    o.subtitle = typeof c.subtitle === 'string' ? str(c.subtitle, 120) : DEFAULT_CFG.subtitle;
+    o.prize = str(c.prize, 60) || DEFAULT_CFG.prize;
+    var p = Number(c.price); o.price = (isFinite(p) && p >= 0.5 && p <= 9999) ? Math.round(p * 100) / 100 : DEFAULT_CFG.price;
+    o.payLabel = str(c.payLabel, 40); o.payKey = str(c.payKey, 120); o.payInst = str(c.payInst, 60);
+    o.payName = str(c.payName, 80); o.payNote = str(c.payNote, 120);
+    return o;
+  }
+  var cfg = DEFAULT_CFG;
+  try { cfg = cleanCfg(JSON.parse(read(K_CFG))); } catch (e) { cfg = cleanCfg(null); }
+  function money(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+
+  /* ---------- avisos ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+
+  /* ---------- grade ---------- */
+  var grid = $('grid'), cells = [];
+  for (var i = 1; i <= TOTAL; i++) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cell'; b.textContent = pad(i); b.dataset.n = i;
+    grid.appendChild(b); cells.push(b);
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.cell'); if (!b || drawing) return;
+    var n = +b.dataset.n;
+    if (!organizer) { toast('Para reservar o número ' + pad(n) + ', pague pelo Pix e avise o organizador.'); return; }
+    if (isSold(n)) {
+      state.sold = state.sold.filter(function (x) { return x !== n; });
+      state.winners = state.winners.filter(function (x) { return x !== n; });
+    } else { state.sold.push(n); }
+    save(); render();
+  });
+
+  function render() {
+    cells.forEach(function (b) {
+      var n = +b.dataset.n, s = isSold(n), w = isWinner(n);
+      b.classList.toggle('sold', s); b.classList.toggle('winner', w);
+      b.setAttribute('aria-pressed', s ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Número ' + pad(n) + ': ' + (w ? 'sorteado' : s ? 'vendido' : 'livre'));
+    });
+    var sold = state.sold.length;
+    $('stSold').textContent = sold;
+    $('stFree').textContent = TOTAL - sold;
+    $('stMoney').textContent = money(sold * cfg.price);
+    $('history').innerHTML = '';
+    state.winners.forEach(function (n, idx) {
+      var li = document.createElement('li'); li.textContent = (idx + 1) + 'º: ' + pad(n);
+      $('history').appendChild(li);
+    });
+    $('btnDraw').textContent = state.winners.length ? 'Sortear outro número' : 'Sortear ganhador';
+    $('btnDraw').disabled = drawing;
+  }
+
+  /* ---------- modo organizador ---------- */
+  function setOrganizer(on) {
+    organizer = on;
+    document.body.classList.toggle('org', on);
+    $('orgBar').hidden = !on; $('drawBox').hidden = !on; $('orgLink').hidden = on;
+    $('hint').textContent = on
+      ? 'Toque em um número para marcá-lo (ou desmarcá-lo) como vendido.'
+      : 'Escolha um número livre, pague pelo Pix e avise o organizador para marcá-lo como vendido.';
+    if (!on) $('result').hidden = true;
+    render();
+  }
+  function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return String(h); }
+
+  var pinDlg = $('pinDlg'), pinSaved = read(K_PIN);
+  $('btnOrg').onclick = function () {
+    pinSaved = read(K_PIN);
+    $('pinMsg').textContent = pinSaved ? 'Digite o PIN do organizador' : 'Crie um PIN de 4 a 12 dígitos para o organizador';
+    $('pinInput').value = ''; $('pinErr').textContent = '';
+    pinDlg.showModal(); $('pinInput').focus();
+  };
+  $('pinCancel').onclick = function () { pinDlg.close(); };
+  $('pinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('pinInput').value.trim();
+    if (!pinSaved) {
+      if (!/^\d{4,12}$/.test(v)) { $('pinErr').textContent = 'Use de 4 a 12 números.'; return; }
+      write(K_PIN, hash(v)); pinDlg.close(); setOrganizer(true); toast('PIN criado. Guarde-o: ele protege o modo organizador.');
+    } else if (hash(v) === pinSaved) { pinDlg.close(); setOrganizer(true); }
+    else { $('pinErr').textContent = 'PIN incorreto.'; $('pinInput').select(); }
+  });
+  $('btnExit').onclick = function () { setOrganizer(false); };
+
+  /* ---------- confirmação em página (sem confirm()) ---------- */
+  var cfmYes = null;
+  function ask(msg, onYes) { $('cfmMsg').textContent = msg; cfmYes = onYes; $('cfmDlg').showModal(); }
+  $('cfmNo').onclick = function () { $('cfmDlg').close(); };
+  $('cfmYes').onclick = function () { $('cfmDlg').close(); if (cfmYes) cfmYes(); };
+
+  /* ---------- sorteio ---------- */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function randInt(max) {
+    var a = new Uint32Array(1);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return a[0] % max;
+  }
+  $('btnDraw').onclick = function () {
+    if (drawing) return;
+    var pool = state.sold.filter(function (n) { return !isWinner(n); });
+    if (!state.sold.length) { toast('Marque pelo menos um número como vendido antes de sortear.'); return; }
+    if (!pool.length) { toast('Todos os números vendidos já foram sorteados.'); return; }
+
+    var winner = pool[randInt(pool.length)];          // resultado definido antes da animação
+    var box = $('result'), num = $('winNum');
+    box.hidden = false; $('winMsg').textContent = 'Sorteando…'; box.classList.add('spin');
+    drawing = true; render();
+
+    function finish() {
+      num.textContent = pad(winner); box.classList.remove('spin');
+      $('winMsg').textContent = 'Parabéns ao vencedor! 🎉';
+      state.winners.push(winner); save(); drawing = false; render();
+    }
+    if (reduce) { finish(); return; }
+    var ticks = 0, total = 40;
+    var timer = setInterval(function () {
+      num.textContent = pad(pool[randInt(pool.length)]);
+      if (++ticks >= total) { clearInterval(timer); finish(); }
+    }, 50);
+  };
+
+  /* ---------- copiar ---------- */
+  function copyText(text, okMsg) {
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t); toast(ok ? okMsg : 'Não foi possível copiar. Copie manualmente.');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else fallback();
+  }
+  $('btnPix').onclick = function () { if (cfg.payKey) copyText(cfg.payKey, 'Dados de pagamento copiados!'); };
+  $('btnList').onclick = function () {
+    var free = []; for (var n = 1; n <= TOTAL; n++) if (!isSold(n)) free.push(pad(n));
+    copyText('🌽 Rifa da Festa Julina · Prêmio: ' + cfg.prize + ' · ' + money(cfg.price) + ' por número\nNúmeros livres (' + free.length + '): ' + free.join(', '), 'Lista copiada!');
+  };
+
+  /* ---------- backup ---------- */
+  $('btnBackup').onclick = function () {
+    var blob = new Blob([JSON.stringify({ sold: state.sold, winners: state.winners, config: cfg })], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rifa-backup.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('btnRestore').onclick = function () { $('fileBackup').click(); };
+  $('fileBackup').onchange = function (e) {
+    var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var s = JSON.parse(r.result);
+        if (!s || !Array.isArray(s.sold)) throw 0;
+        state.sold = clean(s.sold);
+        state.winners = clean(s.winners || []).filter(function (n) { return isSold(n); });
+        if (s.config) { cfg = cleanCfg(s.config); write(K_CFG, JSON.stringify(cfg)); }
+        save(); renderConfig(); render(); toast('Backup restaurado.');
+      } catch (err) { toast('Arquivo de backup inválido.'); }
+    };
+    r.readAsText(f);
+  };
+  $('btnReset').onclick = function () {
+    ask('Apagar todos os números vendidos e sorteados? Isso não pode ser desfeito.', function () {
+      state = { sold: [], winners: [] }; save(); $('result').hidden = true; render(); toast('Rifa reiniciada.');
+    });
+  };
+
+  /* ---------- foto do prêmio ---------- */
+  var img = $('prizeImg');
+  function showFallback() { img.hidden = true; $('prizeFallback').hidden = false; }
+  function showPhoto(url) { img.hidden = false; $('prizeFallback').hidden = true; img.src = url; }
+  img.onerror = showFallback;
+  var savedPhoto = read(K_PHOTO);
+  if (savedPhoto) showPhoto(savedPhoto);
+  $('btnPhotoOff').onclick = function () {
+    try { localStorage.removeItem(K_PHOTO); } catch (e) {}
+    img.removeAttribute('src'); showFallback(); toast('Foto removida.');
+  };
+  $('btnPhoto').onclick = function () { $('fileImg').click(); };
+  $('fileImg').onchange = function (e) {
+    var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var max = 900, sc = Math.min(1, max / Math.max(im.width, im.height));
+        var c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var url = c.toDataURL('image/jpeg', 0.8);
+        showPhoto(url);
+        toast(write(K_PHOTO, url) ? 'Foto atualizada.' : 'Foto trocada, mas não pôde ser salva.');
+      };
+      im.onerror = function () { toast('Não foi possível abrir essa imagem.'); };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  };
+
+  function renderConfig() {
+    $('mainTitle').textContent = cfg.title;
+    $('mainSub').textContent = cfg.subtitle; $('mainSub').hidden = !cfg.subtitle;
+    document.title = cfg.title.replace(/[^\p{L}\p{N}\s!?.,:;()'"-]/gu, '').trim() || 'Rifa';
+    $('prizeCap').textContent = cfg.prize;
+    img.alt = cfg.prize;
+    $('priceVal').textContent = money(cfg.price);
+    var list = $('payList'); list.innerHTML = '';
+    var rows = [
+      [cfg.payLabel || 'Forma de pagamento', cfg.payKey ? cfg.payKey : '', true],
+      ['Instituição', cfg.payInst, false],
+      ['Nome de quem recebe', cfg.payName, false],
+      ['Observação', cfg.payNote, false]
+    ];
+    if (!cfg.payKey && cfg.payLabel) rows[0][1] = cfg.payLabel;
+    var shown = 0;
+    rows.forEach(function (r) {
+      if (!r[1]) return; shown++;
+      var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1]; if (r[2]) dd.className = 'key';
+      d.appendChild(dt); d.appendChild(dd); list.appendChild(d);
+    });
+    list.hidden = !shown; $('payEmpty').hidden = !!shown; $('btnPix').hidden = !cfg.payKey;
+    $('stMoney').textContent = money(state.sold.length * cfg.price);
+  }
+  var cfgDlg = $('cfgDlg');
+  $('btnCfg').onclick = function () {
+    $('cfTitle').value = cfg.title; $('cfSub').value = cfg.subtitle;
+    $('cfPrize').value = cfg.prize === DEFAULT_CFG.prize ? '' : cfg.prize;
+    $('cfPrice').value = cfg.price; $('cfLabel').value = cfg.payLabel; $('cfKey').value = cfg.payKey;
+    $('cfInst').value = cfg.payInst; $('cfName').value = cfg.payName; $('cfNote').value = cfg.payNote;
+    $('cfgErr').textContent = ''; cfgDlg.showModal(); $('cfPrize').focus();
+  };
+  $('cfgCancel').onclick = function () { cfgDlg.close(); };
+  $('cfgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = Number($('cfPrice').value.replace(',', '.'));
+    if (!(p >= 0.5 && p <= 9999)) { $('cfgErr').textContent = 'Informe um valor entre R$ 0,50 e R$ 9.999.'; return; }
+    cfg = cleanCfg({ title: $('cfTitle').value, subtitle: $('cfSub').value, prize: $('cfPrize').value, price: p, payLabel: $('cfLabel').value, payKey: $('cfKey').value,
+      payInst: $('cfInst').value, payName: $('cfName').value, payNote: $('cfNote').value });
+    write(K_CFG, JSON.stringify(cfg)) || toast('Não foi possível salvar neste navegador.');
+    cfgDlg.close(); renderConfig(); toast('Configuração salva.');
+  });
+
+  renderConfig();
+  render();
+})();
+</script>
 </body>
 </html>
